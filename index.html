@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Eight Ball</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f0f8ff;
+        }
+        h1 {
+            color: #4B0082;
+        }
+        input, button {
+            font-size: 1em;
+            padding: 10px;
+            margin: 5px;
+        }
+        #answer {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #008000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Magic Eight Ball</h1>
+    <p>Ask a yes/no question and click "Ask" to get your answer!</p>
+
+    <input type="text" id="question" placeholder="Type your question here">
+    <button onclick="
+        // Array of possible answers
+        var answers = [
+            'Yes, definitely.',
+            'Ask again later.',
+            'No way.',
+            'Absolutely.',
+            'Cannot predict now.',
+            'My sources say no.',
+            'Signs point to yes.',
+            'Very doubtful.'
+        ];
+        // Generate random index
+        var randomIndex = Math.floor(Math.random() * answers.length);
+        // Display the answer
+        document.getElementById('answer').innerText = answers[randomIndex];
+    ">Ask</button>
+
+    <div id="answer"></div>
+</body>
+</html>
